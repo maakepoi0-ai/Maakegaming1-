@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<title>Maake Gaming | Official Website</title>
+<meta name="description" content="Maake Gaming - Official website of Maake Gaming. Watch gaming content on YouTube, TikTok and Twitch. Top gaming content creator.">
+<meta name="keywords" content="Maake Gaming, gaming, YouTube, TikTok, Twitch, content creator, gamer, maake">
+<meta name="author" content="Maake Gaming">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph (social sharing) -->
+<meta property="og:title" content="Maake Gaming | Official Website">
+<meta property="og:description" content="Official website of Maake Gaming - Gaming Content Creator on YouTube, TikTok & Twitch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maakegaming.com">
+<meta property="og:image" content="https://maakegaming.com/og-image.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maake Gaming">
+<meta name="twitter:description" content="Gaming Content Creator | YouTube • TikTok • Twitch">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://maakegaming.com">
+
+<!-- Schema.org Structured Data (helps Google) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Maake Gaming",
+  "url": "https://maakegaming.com",
+  "sameAs": [
+    "https://youtube.com/@maakegaming",
+    "https://tiktok.com/@maakegaming",
+    "https://twitch.tv/maakegaming"
+  ],
+  "jobTitle": "Gaming Content Creator",
+  "description": "Gaming content creator on YouTube, TikTok and Twitch"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --fire1: #ff2200;
+  --fire2: #ff6600;
+  --fire3: #ffaa00;
+  --dark:  #080808;
+  --dark2: #0f0f0f;
+  --dark3: #161616;
+  --text:  #f0ece8;
+  --muted: #888;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--fire2);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transform: translate(-50%,-50%);
+  transition: transform .1s, width .2s, height .2s;
+  box-shadow: 0 0 16px var(--fire2), 0 0 32px var(--fire1);
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(255,100,0,0.5);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all .15s ease;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top:0; left:0; right:0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,80,0,0.12);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, var(--fire2), var(--fire3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content:'';
+  position:absolute; bottom:-4px; left:0; right:0;
+  height:1px;
+  background: var(--fire2);
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+.nav-links a:hover { color: var(--fire2); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ─── PAGES ─── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ─── HERO ─── */
+#home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 64px;
+}
+
+.hero-bg {
+  position: absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255,50,0,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,120,0,0.06) 0%, transparent 60%);
+}
+
+/* Animated fire particles */
+.embers { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.ember {
+  position:absolute;
+  border-radius:50%;
+  bottom:-10px;
+  opacity:0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform:translateY(0) scale(1); opacity:0; }
+  10%  { opacity:1; }
+  80%  { opacity:.5; }
+  100% { transform:translateY(-110vh) scale(0.2); opacity:0; }
+}
+
+/* Grid overlay */
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,60,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,60,0,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  animation: heroIn 1s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes heroIn {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--fire2);
+  border: 1px solid rgba(255,100,0,0.3);
+  padding: 5px 16px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  animation: heroIn 1s .1s both;
+}
+
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(72px, 14vw, 160px);
+  letter-spacing: 8px;
+  line-height: 0.9;
+  display: block;
+  background: linear-gradient(170deg, #fff 0%, #ffcc99 40%, var(--fire2) 70%, var(--fire1) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(255,80,0,0.4));
+  animation: heroIn 1s .2s both;
+}
+
+.hero-sub {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 5vw, 52px);
+  letter-spacing: 14px;
+  background: linear-gradient(90deg, var(--fire1), var(--fire3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: heroIn 1s .3s both;
+  margin-top: 4px;
+}
+
+.hero-line {
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fire2), transparent);
+  margin: 20px auto;
+  animation: heroIn 1s .4s both;
+}
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 16px;
+  letter-spacing: 1px;
+  max-width: 480px;
+  margin: 0 auto 36px;
+  animation: heroIn 1s .5s both;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  animation: heroIn 1s .6s both;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 32px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-fire {
+  background: linear-gradient(135deg, var(--fire1), var(--fire2));
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255,80,0,0.4);
+}
+.btn-fire:hover {
+  box-shadow: 0 0 40px rgba(255,80,0,0.7);
+  transform: translateY(-2px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--fire2);
+  border: 1px solid rgba(255,100,0,0.4);
+}
+.btn-outline:hover {
+  background: rgba(255,100,0,0.08);
+  border-color: var(--fire2);
+  transform: translateY(-2px);
+}
+
+/* Platforms strip */
+.platforms {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  animation: heroIn 1s .8s both;
+}
+.platform-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: .5;
+  transition: opacity .2s;
+  cursor: none;
+}
+.platform-item:hover { opacity: 1; }
+.platform-icon {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,100,0,0.25);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 18px;
+}
+.platform-name {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  padding: 100px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--fire2);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 7vw, 80px);
+  letter-spacing: 4px;
+  line-height: 1;
+  background: linear-gradient(135deg, #fff 30%, var(--fire2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 48px;
+}
+
+/* ─── ABOUT PAGE ─── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about-avatar {
+  position: relative;
+}
+.avatar-box {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--dark3), #1a0a00);
+  border: 1px solid rgba(255,80,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  position: relative;
+  overflow: hidden;
+}
+.avatar-box::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at center, rgba(255,80,0,0.12) 0%, transparent 70%);
+}
+.avatar-box::after {
+  content: 'MG';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 100px;
+  letter-spacing: 8px;
+  background: linear-gradient(170deg, #fff, var(--fire2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+.corner-deco {
+  position:absolute;
+  width: 20px; height: 20px;
+  border-color: var(--fire2);
+  border-style: solid;
+  opacity: .6;
+}
+.corner-deco.tl { top:-1px; left:-1px; border-width: 2px 0 0 2px; }
+.corner-deco.tr { top:-1px; right:-1px; border-width: 2px 2px 0 0; }
+.corner-deco.bl { bottom:-1px; left:-1px; border-width: 0 0 2px 2px; }
+.corner-deco.br { bottom:-1px; right:-1px; border-width: 0 2px 2px 0; }
+
+.about-text p {
+  color: #aaa;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+.about-text p strong {
+  color: var(--fire2);
+  font-weight: 600;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  margin-top: 40px;
+}
+.timeline::before {
+  content:'';
+  position:absolute; left:0; top:8px; bottom:0;
+  width:1px;
+  background: linear-gradient(180deg, var(--fire2), transparent);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+.tl-item::before {
+  content:'';
+  position:absolute; left:-28px; top:6px;
+  width:8px; height:8px;
+  background: var(--fire2);
+  border-radius:50%;
+  box-shadow: 0 0 10px var(--fire2);
+}
+.tl-year {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--fire2);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tl-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #fff;
+}
+.tl-desc {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.stat-box {
+  background: var(--dark3);
+  border: 1px solid rgba(255,80,0,0.12);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .25s;
+}
+.stat-box:hover { border-color: rgba(255,80,0,0.4); }
+.stat-box::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at center bottom, rgba(255,80,0,0.05) 0%, transparent 70%);
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--fire2), var(--fire3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ─── CONTACT PAGE ─── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.contact-info p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--dark3);
+  border: 1px solid rgba(255,80,0,0.1);
+  text-decoration: none;
+  color: var(--text);
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.social-link::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:0;
+  background: linear-gradient(90deg, rgba(255,80,0,0.15), transparent);
+  transition: width .3s;
+}
+.social-link:hover { border-color: rgba(255,80,0,0.4); color: var(--fire2); transform: translateX(4px); }
+.social-link:hover::before { width: 100%; }
+.social-icon { font-size: 22px; position:relative; }
+.social-details { position:relative; }
+.social-name { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; }
+.social-handle { font-size: 12px; color: var(--muted); }
+
+/* Contact form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.form-input, .form-textarea {
+  background: var(--dark3);
+  border: 1px solid rgba(255,80,0,0.15);
+  color: var(--text);
+  padding: 12px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  outline: none;
+  transition: border-color .25s;
+  resize: none;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--fire2); }
+.form-textarea { height: 120px; }
+
+/* Success msg */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 24px;
+  border: 1px solid rgba(255,80,0,0.3);
+  background: rgba(255,80,0,0.05);
+  color: var(--fire2);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid rgba(255,80,0,0.1);
+  padding: 32px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, var(--fire2), var(--fire3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── FIRE LINE DIVIDER ─── */
+.fire-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fire2) 30%, var(--fire3) 70%, transparent);
+  opacity: .3;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 12px; letter-spacing: 2px; }
+  section { padding: 80px 20px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+  .platforms { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">MAAKE</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="home" class="page active">
+  <div id="home-hero" style="min-height:100vh; position:relative;">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="embers" id="embers"></div>
+
+    <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding-top:64px;">
+      <div class="hero-content">
+        <div class="hero-tag">🔥 Official Website</div>
+        <span class="hero-name">MAAKE</span>
+        <span class="hero-sub">GAMING</span>
+        <div class="hero-line"></div>
+        <p class="hero-desc">Gaming content creator on YouTube, TikTok & Twitch. Subscribe for epic gameplay, highlights & more.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn btn-fire" onclick="showPage('about')">Learn More</a>
+          <a href="#" class="btn btn-outline" onclick="showPage('contact')">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="platforms">
+      <div class="platform-item" onclick="showPage('contact')">
+        <div class="platform-icon">▶</div>
+        <div class="platform-name">YouTube</div>
+      </div>
+      <div class="platform-item" onclick="showPage('contact')">
+        <div class="platform-icon" style="font-size:14px;">TT</div>
+        <div class="platform-name">TikTok</div>
+      </div>
+      <div class="platform-item" onclick="showPage('contact')">
+        <div class="platform-icon" style="font-size:14px;">TV</div>
+        <div class="platform-name">Twitch</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured section -->
+  <div class="fire-divider"></div>
+  <section>
+    <div class="section-label reveal">What I Do</div>
+    <div class="section-title reveal">CONTENT &<br>GAMING</div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:24px;">
+      <div class="stat-box reveal" style="padding:32px; text-align:left;">
+        <div style="font-size:32px; margin-bottom:16px;">🎮</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:2px; color:#fff; margin-bottom:8px;">Gaming Videos</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;">Gameplay highlights, walkthroughs, and epic moments uploaded regularly on YouTube.</div>
+      </div>
+      <div class="stat-box reveal" style="padding:32px; text-align:left; animation-delay:.1s;">
+        <div style="font-size:32px; margin-bottom:16px;">📱</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:2px; color:#fff; margin-bottom:8px;">Short Content</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;">Daily clips and funny moments on TikTok — fast, entertaining, and addictive.</div>
+      </div>
+      <div class="stat-box reveal" style="padding:32px; text-align:left; animation-delay:.2s;">
+        <div style="font-size:32px; margin-bottom:16px;">🔴</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:2px; color:#fff; margin-bottom:8px;">Live Streams</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6;">Live gaming sessions on Twitch — join the community and play along in real time.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div id="about" class="page">
+  <section style="padding-top:120px;">
+    <div class="section-label reveal">Who Am I</div>
+    <div class="section-title reveal">ABOUT MAAKE<br>GAMING</div>
+
+    <div class="about-grid">
+      <div class="about-avatar reveal">
+        <div class="avatar-box">
+          <div class="corner-deco tl"></div>
+          <div class="corner-deco tr"></div>
+          <div class="corner-deco bl"></div>
+          <div class="corner-deco br"></div>
+        </div>
+        <div class="stats-row" style="margin-top:16px;">
+          <div class="stat-box">
+            <div class="stat-num">YT</div>
+            <div class="stat-label">YouTube</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">TT</div>
+            <div class="stat-label">TikTok</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">TV</div>
+            <div class="stat-label">Twitch</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <p>Waxaan ahay <strong>Maake Gaming</strong> — gaming content creator oo ku howlan YouTube, TikTok iyo Twitch. Waxaan jecel yahay ciyaaraha, waxaana rajeynayaa in aan wadaago khibradaydaas idinka la.</p>
+        <p>Journey-gaygii gaming wuxuu bilaabmay xilligii yar, markaas waxaan go'aansaday in aan sameeyo <strong>content</strong> si fudud oo qurxoon si uu dadku ugu helaan.</p>
+        <p>Haddaad jeclaan lahayd in aad la socoto content-kayga, <strong>subscribe</strong> ku samee dhammaan platforms-kayga!</p>
+
+        <!-- Timeline -->
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">The Beginning</div>
+            <div class="tl-title">BILAABAY GAMING</div>
+            <div class="tl-desc">Ciyaaraha ayaa noqday jacaylka ugu weyn.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Content Creation</div>
+            <div class="tl-title">YOUTUBE + TIKTOK</div>
+            <div class="tl-desc">First videos on YouTube and TikTok — community growing fast.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Live Streaming</div>
+            <div class="tl-title">TWITCH BILAABAY</div>
+            <div class="tl-desc">Live streams on Twitch — connecting with fans in real time.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Now</div>
+            <div class="tl-title">MAAKE GAMING BRAND</div>
+            <div class="tl-desc">Official website launched. Full brand. Bigger goals. 🔥</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div id="contact" class="page">
+  <section style="padding-top:120px;">
+    <div class="section-label reveal">Links & Contact</div>
+    <div class="section-title reveal">FIND ME<br>ONLINE</div>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info">
+          <h3>SOCIAL MEDIA</h3>
+          <p>Raadi Maake Gaming dhammaan platforms-ka hoose. Subscribe, follow, iyo watch — waa halka la isku yimaadaa! 🔥</p>
+        </div>
+        <div class="social-links">
+          <a href="https://youtube.com/@maakegaming" target="_blank" class="social-link">
+            <div class="social-icon">▶</div>
+            <div class="social-details">
+              <div class="social-name">YouTube</div>
+              <div class="social-handle">@maakegaming</div>
+            </div>
+            <div style="margin-left:auto; color:var(--muted); font-size:12px;">→</div>
+          </a>
+          <a href="https://tiktok.com/@maakegaming" target="_blank" class="social-link">
+            <div class="social-icon" style="font-size:16px; font-weight:900;">♪</div>
+            <div class="social-details">
+              <div class="social-name">TikTok</div>
+              <div class="social-handle">@maakegaming</div>
+            </div>
+            <div style="margin-left:auto; color:var(--muted); font-size:12px;">→</div>
+          </a>
+          <a href="https://twitch.tv/maakegaming" target="_blank" class="social-link">
+            <div class="social-icon" style="font-size:16px;">📡</div>
+            <div class="social-details">
+              <div class="social-name">Twitch</div>
+              <div class="social-handle">maakegaming</div>
+            </div>
+            <div style="margin-left:auto; color:var(--muted); font-size:12px;">→</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:32px; letter-spacing:3px; margin-bottom:24px;">SEND A MESSAGE</div>
+        <div class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" id="fname" placeholder="Magacaaga...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="femail" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" id="fmsg" placeholder="Farriintaada..."></textarea>
+          </div>
+          <button class="btn btn-fire" onclick="submitForm()" style="align-self:flex-start; margin-top:8px;">Send Message 🔥</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          ✅ FARRIINTAADA WAA LA HELAY!<br>
+          <span style="font-size:14px; color:var(--muted); font-family:'Rajdhani',sans-serif; letter-spacing:1px;">Waan ku soo noqon doonaa dhawaan.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">MAAKE GAMING</div>
+  <div>© 2025 Maake Gaming. All rights reserved.</div>
+  <div>YouTube • TikTok • Twitch</div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.btn,.platform-item,.stat-box,.social-link').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    ring.style.width = '50px'; ring.style.height = '50px';
+    ring.style.borderColor = 'rgba(255,100,0,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    ring.style.width = '36px'; ring.style.height = '36px';
+    ring.style.borderColor = 'rgba(255,100,0,0.5)';
+  });
+});
+
+// ─── PAGE NAVIGATION ───
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  setTimeout(revealAll, 100);
+}
+
+// ─── SCROLL REVEAL ───
+function revealAll() {
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), i * 80);
+  });
+}
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+});
+revealAll();
+
+// ─── EMBER PARTICLES ───
+const emberContainer = document.getElementById('embers');
+if (emberContainer) {
+  for (let i = 0; i < 40; i++) {
+    const e = document.createElement('div');
+    e.className = 'ember';
+    const s = Math.random() * 4 + 2;
+    const colors = ['#ff2200','#ff6600','#ffaa00','#ff4400'];
+    e.style.cssText = `
+      width:${s}px; height:${s}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*8+5}s;
+      animation-delay:${Math.random()*10}s;
+      box-shadow: 0 0 ${s*2}px currentColor;
+    `;
+    emberContainer.appendChild(e);
+  }
+}
+
+// ─── FORM SUBMIT ───
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const msg = document.getElementById('fmsg').value.trim();
+  if (!name || !email || !msg) {
+    alert('Fadlan buuxi dhammaan goobaha! 🔥');
+    return;
+  }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
